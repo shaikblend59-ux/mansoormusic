@@ -141,6 +141,9 @@ a:hover>.still img,a:focus-visible>.still img{transform:scale(1.035)}
 .pair .spot{height:152px}
 .a-play,.b-rows{margin-top:clamp(24px,3vw,36px)}
 .a-rows{margin-top:20px}
+.stores{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;margin-top:clamp(36px,5vw,64px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.stores h3{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.15}
+.stores p{display:flex;flex-wrap:wrap;gap:12px;margin:0}
 .rows{display:grid;gap:16px;align-content:space-between}
 .rows a{display:grid;grid-template-columns:clamp(72px,7vw,96px) minmax(0,1fr);gap:18px;align-items:center;text-decoration:none}
 .rows img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;outline:2px solid transparent;outline-offset:3px}
@@ -225,7 +228,7 @@ footer div a{min-height:44px;display:inline-flex;align-items:center}
  .rows a{grid-template-columns:52px minmax(0,1fr);gap:11px}
  .rows strong{font-size:1.08rem}.rows span{font-size:13.5px;line-height:1.25}
  .rows em{display:none}
- .pair .foot .btn{padding-inline:12px;font-size:15px;white-space:nowrap}
+ .pair .foot .btn,.stores .btn{padding-inline:12px;font-size:15px;white-space:nowrap}
 }
 @media(max-width:520px){
  .withposter>img{max-width:260px;margin:auto}

@@ -41,6 +41,10 @@
     {
       "label": "Soundtrack on Spotify",
       "url": "https://open.spotify.com/album/0LBrY4RsUkxe7pF5clCxyz"
+    },
+    {
+      "label": "Soundtrack on Apple Music and Amazon",
+      "url": "https://distrokid.com/hyperfollow/shaikmansoor/T4KcNI1JfkR"
     }
   ],
   "credits": [
@@ -92,6 +96,7 @@
   "spotify": {
     "title": "Ullasam",
     "id": "album/0LBrY4RsUkxe7pF5clCxyz",
-    "cover": "cover-ullasam.jpg"
+    "cover": "cover-ullasam.jpg",
+    "stores": "https://distrokid.com/hyperfollow/shaikmansoor/T4KcNI1JfkR"
   }
 }

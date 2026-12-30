@@ -45,7 +45,7 @@ Or on github.com: open `src/content/projects`, choose Add file, name it `film-ti
 - Required: title, date, format, categories, summary. Delete any other line you do not need.
 - `featured`: a number puts it in Selected works; 1 is the large opening piece.
 - `image` and `still`: file names in `src/assets/img`. Without them the YouTube thumbnail is used. `still` is a clean frame for large sizes, ideally 1920 pixels wide.
-- `spotify`: adds the release to the Listen on Spotify feature, for example `"spotify": { "title": "Nuvve Nuvve", "id": "album/3oSJsYLIUtIhGj6v48NiZe", "cover": "cover-nuvve.jpg" }`. The id is the part of the Spotify link after open.spotify.com/ and before any question mark. The newest film comes first.
+- `spotify`: adds the release to the Listen on Spotify feature, for example `"spotify": { "title": "Nuvve Nuvve", "id": "album/3oSJsYLIUtIhGj6v48NiZe", "cover": "cover-nuvve.jpg" }`. The id is the part of the Spotify link after open.spotify.com/ and before any question mark. The newest film comes first. Add `"stores": "https://distrokid.com/hyperfollow/…"` inside it to list the release under Apple Music, iTunes and Amazon.
 - A song can play your own file: use `"src": "song.mp3"` in place of `youtube` and put the file in `src/assets/audio`.
 - `"draft": true` keeps a project off the site.
 

@@ -32,6 +32,10 @@
     {
       "label": "Nuvve Nuvve on Spotify",
       "url": "https://open.spotify.com/album/3oSJsYLIUtIhGj6v48NiZe"
+    },
+    {
+      "label": "Nuvve Nuvve on Apple Music and Amazon",
+      "url": "https://distrokid.com/hyperfollow/shaikmansoor/nuvve-nuvve-feat-aasrith-jogavajjala"
     }
   ],
   "credits": [
@@ -79,6 +83,7 @@
   "spotify": {
     "title": "Nuvve Nuvve",
     "id": "album/3oSJsYLIUtIhGj6v48NiZe",
-    "cover": "cover-nuvve.jpg"
+    "cover": "cover-nuvve.jpg",
+    "stores": "https://distrokid.com/hyperfollow/shaikmansoor/nuvve-nuvve-feat-aasrith-jogavajjala"
   }
 }

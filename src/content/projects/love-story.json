@@ -30,6 +30,10 @@
     {
       "label": "Cheliye on Spotify",
       "url": "https://open.spotify.com/album/6zNHfNYxQfd1nTaFoTXrlu"
+    },
+    {
+      "label": "Cheliye on Apple Music and Amazon",
+      "url": "https://distrokid.com/hyperfollow/shaikmansoor/cheliye-feat-aasrith--sabaanjum"
     }
   ],
   "credits": [
@@ -81,6 +85,7 @@
   "spotify": {
     "title": "Cheliye",
     "id": "album/6zNHfNYxQfd1nTaFoTXrlu",
-    "cover": "cover-cheliye.jpg"
+    "cover": "cover-cheliye.jpg",
+    "stores": "https://distrokid.com/hyperfollow/shaikmansoor/cheliye-feat-aasrith--sabaanjum"
   }
 }
