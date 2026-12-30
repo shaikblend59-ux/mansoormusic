@@ -93,12 +93,12 @@ const home = () => {
 <section class="hero"><picture><source media="(max-width:820px)" srcset="${pic('studio-m.jpg')}"><img src="${pic('studio.jpg')}" alt="Shaik Mansoor in profile at a mixing desk, lit by the studio monitors" width="2048" height="1364" fetchpriority="high"></picture>
 <div><h1>Shaik Mansoor</h1><p class="role">Film Composer, Music Producer and Sound Designer</p><p>Background scores and songs for Telugu cinema, web series and independent film, written and produced in Hyderabad.</p>
 <div class="acts"><a class="btn" ${site.showreel?.youtube ? `href="${yt(site.showreel.youtube)}" data-play="${site.showreel.youtube}" data-mode="film" data-title="Showreel"><i class="tri"></i>Play showreel` : releases.length ? `href="#listen"><i class="tri"></i>Listen` : `href="${to('work')}">See the work`}</a><a class="btn line" href="${to('contact')}">Work with me</a></div>${apps()}</div></section>
-${onYouTube()}
 ${reel()}
 <section class="band" id="films"><div class="wrap"><h2>Films on YouTube</h2><p class="lead" style="margin-top:14px">Feature films, short films and web series he has scored.</p>
 ${a ? `<div class="lede"><a class="card" href="${to(a.slug)}">${still(a, { file: a.still || a.image })}<div>${a.titleTelugu ? `<p class="te" lang="te">${h(a.titleTelugu)}</p>` : ''}<h3>${h(a.title)}</h3><p class="mute">${h(a.format)}, ${year(a)}</p><p style="color:inherit;font-size:1rem;margin-top:14px">${h(a.summary)}</p></div></a></div>` : ''}
 <div class="duo">${rest.map(p => card(p, { file: p.still || p.image })).join('')}</div>
 <p class="foot"><a class="btn line" href="${to('work')}">All films and series</a></p></div></section>
+${onYouTube()}
 ${shorts()}
 ${onSpotify()}
 ${onYouTubeMusic()}
