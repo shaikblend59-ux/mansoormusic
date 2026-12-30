@@ -134,6 +134,18 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && dock.classList.contains('theatre')) $('#size').click(); });
   }
 
+  /* ---------- Spotify covers ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-spot]'), f = a && $('#spot');
+    if (!f || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (!dock.hidden) close();
+    // A fresh frame keeps cover choices out of the Back button's history.
+    const n = f.cloneNode(); n.src = a.dataset.spot; n.title = a.dataset.name + ' on Spotify'; f.replaceWith(n);
+    $$('[data-spot]').forEach(x => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+    if (innerWidth <= 820) n.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  });
+
   /* ---------- enquiry form ---------- */
   const fields = ['name', 'from', 'kind', 'message'];
   const store = { get: () => { try { return JSON.parse(sessionStorage.enquiry || '{}'); } catch { return {}; } }, set: v => { try { sessionStorage.enquiry = JSON.stringify(v); } catch { } } };
