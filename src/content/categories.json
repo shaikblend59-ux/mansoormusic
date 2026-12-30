@@ -1,0 +1,34 @@
+[
+  {
+    "id": "films",
+    "name": "Films"
+  },
+  {
+    "id": "short-films",
+    "name": "Short films"
+  },
+  {
+    "id": "web-series",
+    "name": "Web series"
+  },
+  {
+    "id": "background-scores",
+    "name": "Background scores"
+  },
+  {
+    "id": "original-soundtracks",
+    "name": "Original soundtracks"
+  },
+  {
+    "id": "independent-music",
+    "name": "Independent music"
+  },
+  {
+    "id": "commercials",
+    "name": "Commercials and advertisements"
+  },
+  {
+    "id": "experimental-electronic",
+    "name": "Experimental and electronic"
+  }
+]

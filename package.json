@@ -1,0 +1,2 @@
+{ "name": "shaik-mansoor-portfolio", "private": true, "type": "module",
+  "scripts": { "build": "node build.mjs", "draft": "node build.mjs --draft", "add": "node add.mjs", "serve": "node serve.mjs" } }

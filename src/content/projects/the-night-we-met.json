@@ -1,0 +1,80 @@
+{
+  "title": "The Night We Met",
+  "date": "2026-11-06",
+  "format": "Short film",
+  "categories": [
+    "short-films",
+    "background-scores",
+    "original-soundtracks"
+  ],
+  "studio": "Sira Originals",
+  "roles": [
+    "Composer",
+    "Lyricist",
+    "Mixing and mastering engineer"
+  ],
+  "summary": "A Telugu love story directed by Sagar Sunny. Mansoor composed the music, wrote the lyrics, and mixed and mastered the song Nuvve Nuvve, sung by Aasrith Jogavajjala.",
+  "video": "bauOie5kUE4",
+  "runtime": 863,
+  "image": "still-night.jpg",
+  "featured": 2,
+  "still": "still-night.jpg",
+  "songs": [
+    {
+      "title": "Nuvve Nuvve",
+      "artists": "Shaik Mansoor, Aasrith Jogavajjala",
+      "youtube": "tFGctMWZvQ0",
+      "spotify": "track/14kiYPYXUU8QFsBuXmrwbC",
+      "runtime": 278,
+      "cover": "cover-nuvve.jpg"
+    }
+  ],
+  "links": [
+    {
+      "label": "Nuvve Nuvve on Spotify",
+      "url": "https://open.spotify.com/album/3oSJsYLIUtIhGj6v48NiZe"
+    }
+  ],
+  "credits": [
+    [
+      "Directed by",
+      "Sagar Sunny"
+    ],
+    [
+      "Cast",
+      "Varshith Showrya, Madhuvarame"
+    ],
+    [
+      "Producer",
+      "Rahul Nadikattu"
+    ],
+    [
+      "Co-producer",
+      "Sairam Parimi"
+    ],
+    [
+      "Cinematography",
+      "Heartattack Anu"
+    ],
+    [
+      "Edit and DI",
+      "Sagar Sunny"
+    ],
+    [
+      "Music and lyrics",
+      "Shaik Mansoor"
+    ],
+    [
+      "Vocals",
+      "Aasrith Jogavajjala"
+    ],
+    [
+      "Mixed and mastered by",
+      "Shaik Mansoor"
+    ],
+    [
+      "Executive producer",
+      "Hari Krishna Morla"
+    ]
+  ]
+}

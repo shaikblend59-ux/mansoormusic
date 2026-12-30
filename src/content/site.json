@@ -1,0 +1,34 @@
+{
+  "name": "Shaik Mansoor",
+  "url": "https://shaikblend59-ux.github.io/mansoormusic",
+  "email": "shaikblend59@gmail.com",
+  "phone": "+91 8341515457",
+  "city": "Hyderabad, India",
+  "formEndpoint": "",
+  "showreel": {
+    "youtube": "",
+    "title": "Showreel"
+  },
+  "links": [
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@ShaikMansoormusic"
+    },
+    {
+      "label": "Spotify",
+      "url": "https://open.spotify.com/artist/6fuzPUyjP9iXaHjRIN6XMQ"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/mansoor_zombb/"
+    },
+    {
+      "label": "SoundCloud",
+      "url": "https://soundcloud.com/thezombmusic"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/thezombmusic/"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Love Story",
+  "date": "2026-10-03",
+  "format": "Short film",
+  "categories": [
+    "short-films",
+    "background-scores",
+    "original-soundtracks"
+  ],
+  "studio": "Sira Originals",
+  "roles": [
+    "Composer"
+  ],
+  "summary": "A Telugu short about marriage and two people finding each other inside it, directed by Sagar Sunny. The film carries the song Cheliye, sung by Aasrith and Saba.",
+  "video": "b50hqplGvac",
+  "runtime": 669,
+  "image": "still-love.jpg",
+  "featured": 3,
+  "still": "still-love.jpg",
+  "songs": [
+    {
+      "title": "Cheliye",
+      "artists": "Shaik Mansoor, Aasrith, Saba",
+      "youtube": "d91xtzbj7Ac",
+      "spotify": "track/38vgzvOuvsRBwiDxUElnne",
+      "runtime": 127,
+      "cover": "cover-cheliye.jpg"
+    }
+  ],
+  "links": [
+    {
+      "label": "Cheliye on Spotify",
+      "url": "https://open.spotify.com/album/6zNHfNYxQfd1nTaFoTXrlu"
+    }
+  ],
+  "credits": [
+    [
+      "Directed by",
+      "Sagar Sunny"
+    ],
+    [
+      "Writer",
+      "Shataram Maheshwar"
+    ],
+    [
+      "Cast",
+      "Pramod, Jaya Palakollu"
+    ],
+    [
+      "Producer",
+      "Rahul Nadikattu"
+    ],
+    [
+      "Co-producer",
+      "Sairam Parimi"
+    ],
+    [
+      "Cinematography, edit and DI",
+      "Sagar Sunny"
+    ],
+    [
+      "Music",
+      "Shaik Mansoor"
+    ],
+    [
+      "Lyrics",
+      "Rajashekar Gudise"
+    ],
+    [
+      "Vocals",
+      "Aasrith, Saba"
+    ],
+    [
+      "Executive producer",
+      "Hari Krishna Morla"
+    ],
+    [
+      "Assistant director",
+      "Mohan Valamala"
+    ]
+  ]
+}

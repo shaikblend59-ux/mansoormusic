@@ -1,0 +1,93 @@
+{
+  "title": "Ullasam",
+  "titleTelugu": "ఉల్లాసం",
+  "date": "2026-02-11",
+  "format": "Feature film",
+  "categories": [
+    "films",
+    "background-scores",
+    "original-soundtracks"
+  ],
+  "studio": "South Indian Logic",
+  "roles": [
+    "Composer",
+    "Producer",
+    "Mixer"
+  ],
+  "summary": "A Telugu feature written and directed by Mahender Kami, led by Pramod and Devika Evina. Mansoor composed and produced the music, including the soundtrack songs Sagiponi and Maruvanu.",
+  "video": "8J9N4Mw3zHc",
+  "runtime": 8276,
+  "image": "8J9N4Mw3zHc.jpg",
+  "featured": 1,
+  "still": "still-ullasam.jpg",
+  "songs": [
+    {
+      "title": "Sagiponi",
+      "artists": "Shaik Mansoor, Amal Shilbi, Rajshekar Gudise",
+      "youtube": "n4xrlVJTwEo",
+      "spotify": "track/3XGQHTiLuhXC1l7QLdg8zs",
+      "runtime": 147,
+      "cover": "cover-ullasam.jpg"
+    },
+    {
+      "title": "Maruvanu",
+      "artists": "Shaik Mansoor, Aasrith Jogavajjala",
+      "youtube": "z8AEy71haVw",
+      "spotify": "track/3DzLom3QLCIxvVszG5Ub3W",
+      "runtime": 228,
+      "cover": "cover-ullasam.jpg"
+    }
+  ],
+  "links": [
+    {
+      "label": "Soundtrack on Spotify",
+      "url": "https://open.spotify.com/album/0LBrY4RsUkxe7pF5clCxyz"
+    }
+  ],
+  "credits": [
+    [
+      "Written and directed by",
+      "Mahender Kami"
+    ],
+    [
+      "Cast",
+      "Pramod, Devika Evina"
+    ],
+    [
+      "Cinematography",
+      "Rajesh Sunny"
+    ],
+    [
+      "Edit and DI",
+      "Ayaan Khan"
+    ],
+    [
+      "Music",
+      "Shaik Mansoor"
+    ],
+    [
+      "Vocals",
+      "Aasrith Jogavajjala, Amal Shilbi"
+    ],
+    [
+      "Lyrics",
+      "Shaik Mansoor, Rajshekar Gudise"
+    ],
+    [
+      "Songs mixed and mastered by",
+      "Jitu Mahadev"
+    ],
+    [
+      "Recorded at",
+      "Subrasa Studios"
+    ],
+    [
+      "Executive producer",
+      "MPSS Manikanta"
+    ],
+    [
+      "Publicity design",
+      "Shyam Veeravalli"
+    ]
+  ]
+}
