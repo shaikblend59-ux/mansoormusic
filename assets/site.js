@@ -119,7 +119,7 @@
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       const item = x => ({ id: x.dataset.play, src: x.dataset.src, title: x.dataset.title, mode: x.dataset.mode });
-      const list = a.closest('.songs') || (a.hasAttribute('data-queue') && $('.songs'));
+      const list = a.closest('.songs, .queue') || (a.hasAttribute('data-queue') && $('.songs, .queue'));
       const group = list ? $$('[data-play]', list) : [a];
       queue = group.map(item); play(list ? Math.max(0, group.findIndex(x => x.dataset.play === a.dataset.play)) : 0);
     });

@@ -58,15 +58,13 @@ ${has(s.cover) ? `<img src="${pic(s.cover)}" alt="" width="76" height="76" loadi
 const releases = projects.filter(p => p.spotify);
 const spotUrl = id => 'https://open.spotify.com/' + id, spotFrame = id => `https://open.spotify.com/embed/${id}?theme=0`;
 const spotPlayer = (r, tall = true) => PREVIEW && !EMBED ? `<p class="foot"><a class="btn line" href="${spotUrl(r.id)}">Play ${h(r.title)} on Spotify</a></p>` : `<iframe class="spot${tall ? '' : ' slim'}" id="spot" loading="lazy" title="${h(r.title)} on Spotify" src="${spotFrame(r.id)}" allow="autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>`;
-// Spotify and YouTube Music share one section, side by side at every width. On a phone the Spotify player drops below both lists.
+// YouTube and Spotify share one section, side by side at every width. On a phone the Spotify player drops below both lists.
 const row = (href, attrs, cover, title, sub) => `<a href="${href}"${attrs}>${cover ? `<img src="${pic(cover)}" alt="" width="480" height="480" loading="lazy">` : ''}<span><strong>${h(title)}</strong>${sub}</span></a>`;
 const spotifyHalf = () => `<h2 class="a-h" id="spotify">Spotify</h2><p class="lead a-p">Pick a cover to load it in the player.</p><div class="a-play">${spotPlayer(releases[0].spotify)}</div><div class="rows a-rows">${releases.map((p, i) => row(spotUrl(p.spotify.id), ` data-spot="${spotFrame(p.spotify.id)}" data-name="${h(p.spotify.title)}"${i ? '' : ' aria-current="true"'}`, p.spotify.cover, p.spotify.title, p.spotify.title === p.title ? h(list((p.songs || []).map(x => x.title))) : 'From ' + h(p.title))).join('')}</div>${linkTo('Spotify') ? `<p class="foot a-f"><a class="btn" href="${linkTo('Spotify')}">Follow on Spotify</a></p>` : ''}`;
-const ytMusicHalf = () => `<h2 class="b-h" id="youtube-music">YouTube Music</h2><p class="lead b-p">Open a song in the app and save it.</p><div class="rows b-rows">${songs.filter(s => s.youtube).map(s => row(`https://music.youtube.com/watch?v=${s.youtube}`, '', has(s.cover) && s.cover, s.title, 'From ' + h(s.project.title))).join('')}</div><p class="foot b-f"><a class="btn" href="${linkTo('YouTube Music')}">Open artist page</a></p>`;
-// Where to listen, in the owner's order: YouTube, Spotify, YouTube Music.
+const youTubeHalf = () => `<h2 class="b-h">YouTube</h2><p class="lead b-p">Pick a song to play it in the corner.</p><div class="rows queue b-rows">${songs.filter(s => s.youtube).map(s => row(yt(s.youtube), ` data-play="${h(s.youtube)}" data-title="${h(s.title)}, ${h(s.artists)}"`, has(s.cover) && s.cover, s.title, `<em>${h(s.artists)}</em>From ${h(s.project.title)}${s.runtime ? `<small class="time"><i class="tri"></i>${time(s.runtime)}</small>` : ''}`)).join('')}</div><p class="foot b-f">${linkTo('YouTube') ? `<a class="btn" href="${linkTo('YouTube')}">Subscribe</a>` : ''}${linkTo('YouTube Music') ? `<a class="btn line" href="${linkTo('YouTube Music')}">YouTube Music</a>` : ''}</p>`;
+// Where to listen: YouTube beside Spotify, with YouTube Music as a button.
 const linkTo = l => site.links.find(x => x.label === l)?.url;
-const onYouTube = () => !songs.length ? '' : `<section class="band crimson" id="listen"><div class="wrap"><h2>Songs on YouTube</h2><p class="lead" style="margin-top:14px">Full songs. They keep playing in the corner while you look around.</p><ul class="songs">${songs.map(song).join('')}</ul>${linkTo('YouTube') ? `<p class="foot"><a class="btn" href="${linkTo('YouTube')}">Subscribe on YouTube</a></p>` : ''}</div></section>`;
-const onApps = () => { const sp = releases.length > 0, ym = songs.length > 0 && linkTo('YouTube Music'); return !sp && !ym ? '' : `<section class="band" id="apps"><div class="wrap"><div class="pair${sp && ym ? '' : ' solo'}">${sp ? spotifyHalf() : ''}${ym ? ytMusicHalf() : ''}</div></div></section>`; };
-const listen = () => onYouTube() + onApps();
+const listen = () => { const sp = releases.length > 0, y = songs.some(s => s.youtube); return !sp && !y ? '' : `<section class="band crimson" id="listen"><div class="wrap"><div class="pair${sp && y ? '' : ' solo'}" id="apps">${y ? youTubeHalf() : ''}${sp ? spotifyHalf() : ''}</div></div></section>`; };
 // Series with a poster, shown together on the home page.
 const poster = p => has(p.poster) ? `<img src="${pic(p.poster)}" alt="${h(p.title)} poster" width="640" height="937" loading="lazy">` : '';
 const kuku = projects.filter(p => p.categories.includes('kuku-tv')).sort((a, b) => (b.roles?.length || 0) - (a.roles?.length || 0));
@@ -99,9 +97,8 @@ ${reel()}
 ${a ? `<div class="lede"><a class="card" href="${to(a.slug)}">${still(a, { file: a.still || a.image })}<div>${a.titleTelugu ? `<p class="te" lang="te">${h(a.titleTelugu)}</p>` : ''}<h3>${h(a.title)}</h3><p class="mute">${h(a.format)}, ${year(a)}</p><p style="color:inherit;font-size:1rem;margin-top:14px">${h(a.summary)}</p></div></a></div>` : ''}
 <div class="duo">${rest.map(p => card(p, { file: p.still || p.image })).join('')}</div>
 <p class="foot"><a class="btn line" href="${to('work')}">All films and series</a></p></div></section>
-${onYouTube()}
 ${shorts()}
-${onApps()}
+${listen()}
 <section class="band pale"><div class="wrap split"><img src="${pic('console.jpg')}" alt="A lit mixing console and two screens in a dark mixing room" width="1100" height="1336" loading="lazy"><div><h2>A composer who starts with the scene</h2>
 <p class="lead">Mansoor scores films first and makes independent music alongside them. Both come from Hyderabad, and both carry the city’s mix: Carnatic melody, Indian film song, jazz harmony and electronic production.</p>
 <p>His screen work covers romance, comedy and family drama, from ten-minute shorts to full-length features.</p><p><a class="btn" href="${to('about')}">About Mansoor</a></p></div></div></section>
