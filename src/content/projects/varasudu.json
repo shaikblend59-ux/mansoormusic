@@ -1,0 +1,40 @@
+{
+  "title": "Varasudu",
+  "titleTelugu": "వారసుడు",
+  "date": "2026",
+  "format": "Short series",
+  "categories": [
+    "web-series"
+  ],
+  "studio": "Kuku TV",
+  "roles": [
+    "Audio quality control"
+  ],
+  "summary": "A Telugu romance in 44 short episodes. Vinay works as a salesman, hides the wealthy family he comes from, and wants Divya to choose him without knowing.",
+  "image": "key-varasudu.jpg",
+  "poster": "poster-varasudu.jpg",
+  "links": [
+    {
+      "label": "Watch on Kuku TV",
+      "url": "https://kukutv.app/show/varasudu"
+    },
+    {
+      "label": "Maverick Media on Instagram",
+      "url": "https://www.instagram.com/maverickmedia.works/"
+    }
+  ],
+  "credits": [
+    [
+      "Platform",
+      "Kuku TV"
+    ],
+    [
+      "Production house",
+      "Maverick Media"
+    ],
+    [
+      "Audio QC",
+      "Shaik Mansoor"
+    ]
+  ]
+}

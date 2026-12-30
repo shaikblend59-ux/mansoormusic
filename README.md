@@ -60,3 +60,7 @@ Run `node build.mjs --release`, then commit and push. This also updates the fini
 - Enquiry form: it opens the visitor's email app. To have enquiries sent directly, create a form with a service such as Formspree and put its address in `formEndpoint`.
 - Page text: `build.mjs`. Colours and type: the top of `src/assets/site.css`.
 - `node build.mjs --draft` shows notes where information is missing. The normal build hides them.
+
+## Add a Kuku TV series
+
+Copy `src/content/projects/return-gift.json`. Put the wide image and the poster in `src/assets/img` and name them in `image` and `poster`. With `"studio": "Kuku TV"` and a poster, the series also appears in the Kuku TV section on the home page.

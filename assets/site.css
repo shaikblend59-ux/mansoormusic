@@ -139,6 +139,16 @@ a:hover>.still img,a:focus-visible>.still img{transform:scale(1.035);filter:none
 .covers a:hover img{outline-color:#ffffff80}
 .covers [aria-current] img{outline-color:var(--light)}
 .covers.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shorts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center}
+.shorts .lead{margin-top:18px}
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(14px,2vw,30px)}
+.posters a{text-decoration:none}
+.posters img{width:100%;height:auto;outline:3px solid transparent;outline-offset:4px}
+.posters a:hover img{outline-color:#ffffff80}
+.posters strong{display:block;font-size:clamp(1.3rem,2.2vw,1.9rem);font-stretch:78%;line-height:1.1;margin-top:16px}
+.posters span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.withposter{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.withposter>img{width:100%;height:auto}
 .pale .covers a:hover img{outline-color:#000}
 .covers strong{display:block;font-size:clamp(1.15rem,2vw,1.7rem);font-stretch:78%;line-height:1.1;margin-top:16px}
 .covers span{display:block;font-size:15px;line-height:1.35;margin-top:3px}
@@ -181,7 +191,7 @@ footer div a{min-height:44px;display:inline-flex;align-items:center}
  .hero{min-height:min(100svh,860px);align-items:flex-end;padding-top:300px}
  .hero>picture img{object-position:50% 0;height:74%}
  .hero>picture::after{background:linear-gradient(180deg,#000a 0,#0000 20%,#0000 34%,#000 70%)}
- .spotlight,.lede,.split,.title,.cols,.year{grid-template-columns:minmax(0,1fr)}
+ .spotlight,.lede,.split,.title,.cols,.year,.shorts,.withposter{grid-template-columns:minmax(0,1fr)}
  .lede .still{aspect-ratio:16/9}
  .duo>*{grid-column:1/-1!important}
  .grid,.next{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -194,6 +204,7 @@ footer div a{min-height:44px;display:inline-flex;align-items:center}
 }
 @media(max-width:520px){
  .covers.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+ .withposter>img{max-width:260px;margin:auto}
  .top{padding-block:8px}
  .top nav{width:100%;justify-content:space-between}
  .grid,.next{grid-template-columns:minmax(0,1fr)}
