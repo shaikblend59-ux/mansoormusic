@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shaikblend59-ux.github.io/mansoormusic/sitemap.xml

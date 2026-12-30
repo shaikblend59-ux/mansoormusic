@@ -3,7 +3,7 @@ name: Publish site
 on:
   push: { branches: [main] }
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
+permissions: { contents: read, actions: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   publish:
@@ -17,6 +17,15 @@ jobs:
         uses: actions/configure-pages@v5
       - run: node build.mjs
         env: { SITE_URL: "${{ steps.pages.outputs.base_url }}" }
+      # GitHub may also run its own branch deployment. Let that finish first so this one, the newest build, stays live.
+      - run: |
+          sleep 20
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length')
+            [ "$n" = "0" ] && break
+            sleep 8
+          done
+        env: { GH_TOKEN: "${{ github.token }}" }
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: live

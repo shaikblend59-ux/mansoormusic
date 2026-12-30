@@ -205,4 +205,9 @@ if (EMBED) {
   console.log('Code size: ' + Math.round(t.length / 1024) + ' KB, photos inside: ' + Object.keys(used).join(' '));
 }
 console.log(`Built ${pages.length} pages into ${path.basename(out)}/${all.length - projects.length ? ` (${all.length - projects.length} draft left out)` : ''}`);
+// --release also puts the finished site at the top of the folder, where GitHub's "Deploy from a branch" mode looks for it.
+if (process.argv.includes('--release') && !PREVIEW) {
+  for (const d of ['assets', 'work', 'music', 'about', 'contact']) fs.rmSync(path.join(here, d), { recursive: true, force: true });
+  fs.cpSync(out, here, { recursive: true });
+}
 if (!PREVIEW && !LIVE) console.log('Note: set "url" in src/content/site.json to your real address, then build again. The sitemap, canonical links, share images and structured data need it.');
