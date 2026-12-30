@@ -166,7 +166,7 @@ const T = {
   contact: [`Contact | ${site.name}`, 'Hire Shaik Mansoor for a background score, original song or sound design. Email, phone and project enquiry form.', contact],
 };
 const pages = [...Object.entries(T).map(([id, [title, desc, fn]]) => ({ id, dir: id ? id + '/' : '', title, desc, fn, img: 'og.jpg', ld: id ? { '@type': id === 'about' ? 'AboutPage' : id === 'contact' ? 'ContactPage' : 'CollectionPage', name: title, url: `${url}/${id}/`, about: { '@id': person['@id'] } } : person })),
-...projects.map(p => ({ id: p.slug, dir: `work/${p.slug}/`, title: `${p.title} (${year(p)}) | Music by ${site.name}`, desc: p.summary.length > 158 ? p.summary.slice(0, 155).replace(/\s\S*$/, '') + '…' : p.summary, fn: () => project(p), img: has(p.image) ? p.image : 'og.jpg',
+...projects.map(p => ({ id: p.slug, dir: `work/${p.slug}/`, title: `${p.title} (${year(p)}) | ${/compos|music|producer|song/i.test((p.roles || []).join()) ? "Music" : (p.roles || ["Work"])[0]} by ${site.name}`, desc: p.summary.length > 158 ? p.summary.slice(0, 155).replace(/\s\S*$/, '') + '…' : p.summary, fn: () => project(p), img: has(p.image) ? p.image : 'og.jpg',
   ld: p.video ? { '@type': 'VideoObject', name: p.title, description: p.summary, uploadDate: p.date, thumbnailUrl: `https://i.ytimg.com/vi/${p.video}/hqdefault.jpg`, embedUrl: `https://www.youtube.com/embed/${p.video}`, contentUrl: yt(p.video), ...(p.runtime && { duration: `PT${p.runtime}S` }), contributor: { ...person } } : { '@type': 'CreativeWork', name: p.title, description: p.summary, datePublished: p.date } }))];
 
 fs.rmSync(out, { recursive: true, force: true });
