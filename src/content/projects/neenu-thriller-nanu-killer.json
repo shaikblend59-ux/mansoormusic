@@ -4,10 +4,12 @@
   "format": "Short series",
   "language": "Kannada",
   "categories": [
-    "web-series"
+    "kuku-tv"
   ],
-  "studio": "Kuku FM",
-  "roles": [],
+  "studio": "Kuku TV",
+  "roles": [
+    "Audio post-production"
+  ],
   "summary": "A Kannada action drama in 53 short episodes. Veera, an undefeated fighter, and Sudeep, a father everyone looks down on, are pulled into a martial arts rivalry.",
   "image": "key-neenu-thriller-nanu-killer.jpg",
   "poster": "poster-neenu-thriller-nanu-killer.jpg",
@@ -20,7 +22,11 @@
   "credits": [
     [
       "Platform",
-      "Kuku FM"
+      "Kuku TV"
+    ],
+    [
+      "Audio post-production",
+      "Shaik Mansoor"
     ]
   ]
 }

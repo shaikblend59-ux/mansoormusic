@@ -4,11 +4,11 @@
   "date": "2026",
   "format": "Short series",
   "categories": [
-    "web-series"
+    "kuku-tv"
   ],
-  "studio": "Kuku FM",
+  "studio": "Kuku TV",
   "roles": [
-    "Audio quality control"
+    "Audio post-production"
   ],
   "summary": "A Telugu romance in 44 short episodes. Vinay works as a salesman, hides the wealthy family he comes from, and wants Divya to choose him without knowing.",
   "image": "key-varasudu.jpg",
@@ -22,11 +22,12 @@
   "credits": [
     [
       "Platform",
-      "Kuku FM"
+      "Kuku TV"
     ],
     [
-      "Audio QC",
+      "Audio post-production",
       "Shaik Mansoor"
     ]
-  ]
+  ],
+  "language": "Telugu"
 }

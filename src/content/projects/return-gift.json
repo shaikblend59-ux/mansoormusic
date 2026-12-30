@@ -3,13 +3,13 @@
   "date": "2026",
   "format": "Short series",
   "categories": [
-    "web-series",
+    "kuku-tv",
     "background-scores"
   ],
-  "studio": "Kuku FM",
+  "studio": "Kuku TV",
   "roles": [
     "Scene music",
-    "Audio quality control"
+    "Audio post-production"
   ],
   "summary": "A Telugu office drama in 42 short episodes. Pranay takes the insults of his boss and his rivals at KSR Group, and nobody there knows who he really is.",
   "image": "key-return-gift.jpg",
@@ -23,11 +23,16 @@
   "credits": [
     [
       "Platform",
-      "Kuku FM"
+      "Kuku TV"
     ],
     [
-      "Scene music and audio QC",
+      "Scene music",
+      "Shaik Mansoor"
+    ],
+    [
+      "Audio post-production",
       "Shaik Mansoor"
     ]
-  ]
+  ],
+  "language": "Telugu"
 }

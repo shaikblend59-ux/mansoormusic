@@ -4,10 +4,12 @@
   "format": "Short series",
   "language": "Telugu",
   "categories": [
-    "web-series"
+    "kuku-tv"
   ],
-  "studio": "Kuku FM",
-  "roles": [],
+  "studio": "Kuku TV",
+  "roles": [
+    "Audio post-production"
+  ],
   "summary": "A Telugu crime drama in 73 short episodes. Karthik goes missing after a gas blast, and the police turn to his wife Keerthana for the truth.",
   "image": "key-theliyani-nijam.jpg",
   "poster": "poster-theliyani-nijam.jpg",
@@ -20,7 +22,11 @@
   "credits": [
     [
       "Platform",
-      "Kuku FM"
+      "Kuku TV"
+    ],
+    [
+      "Audio post-production",
+      "Shaik Mansoor"
     ]
   ]
 }

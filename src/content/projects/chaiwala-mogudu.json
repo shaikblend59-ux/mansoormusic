@@ -1,0 +1,39 @@
+{
+  "title": "Chaiwala Mogudu",
+  "titleTelugu": "ఛాయ్ వాలా మొగుడు",
+  "date": "2026",
+  "format": "Short series",
+  "language": "Telugu",
+  "categories": [
+    "kuku-tv",
+    "background-scores"
+  ],
+  "studio": "Kuku TV",
+  "roles": [
+    "Background score",
+    "Audio post-production"
+  ],
+  "summary": "A Telugu drama in 73 short episodes.",
+  "image": "key-chaiwala-mogudu.jpg",
+  "poster": "poster-chaiwala-mogudu.jpg",
+  "links": [
+    {
+      "label": "Watch the series",
+      "url": "https://kukutv.app/show/perfectly-imperfect-love"
+    }
+  ],
+  "credits": [
+    [
+      "Platform",
+      "Kuku TV"
+    ],
+    [
+      "Background score",
+      "Shaik Mansoor"
+    ],
+    [
+      "Audio post-production",
+      "Shaik Mansoor"
+    ]
+  ]
+}

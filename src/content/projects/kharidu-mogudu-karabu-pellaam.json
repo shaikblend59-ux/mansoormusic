@@ -5,10 +5,14 @@
   "format": "Short series",
   "language": "Telugu",
   "categories": [
-    "web-series"
+    "kuku-tv",
+    "background-scores"
   ],
-  "studio": "Kuku FM",
-  "roles": [],
+  "studio": "Kuku TV",
+  "roles": [
+    "Background score",
+    "Audio post-production"
+  ],
   "summary": "A Telugu drama in 45 short episodes. Varun runs a company but lives as a tailor, and his wife Roopa looks down on him for it.",
   "image": "key-kharidu-mogudu-karabu-pellaam.jpg",
   "poster": "poster-kharidu-mogudu-karabu-pellaam.jpg",
@@ -21,7 +25,15 @@
   "credits": [
     [
       "Platform",
-      "Kuku FM"
+      "Kuku TV"
+    ],
+    [
+      "Background score",
+      "Shaik Mansoor"
+    ],
+    [
+      "Audio post-production",
+      "Shaik Mansoor"
     ]
   ]
 }

@@ -4,10 +4,14 @@
   "format": "Short series",
   "language": "Telugu",
   "categories": [
-    "web-series"
+    "kuku-tv",
+    "background-scores"
   ],
-  "studio": "Kuku FM",
-  "roles": [],
+  "studio": "Kuku TV",
+  "roles": [
+    "Background score",
+    "Audio post-production"
+  ],
   "summary": "A Telugu romantic mystery in 45 short episodes. Vaishali enters a contract marriage to win control of her family company, then starts asking how her mother died.",
   "image": "key-love-in-hyderabad.jpg",
   "poster": "poster-love-in-hyderabad.jpg",
@@ -20,7 +24,15 @@
   "credits": [
     [
       "Platform",
-      "Kuku FM"
+      "Kuku TV"
+    ],
+    [
+      "Background score",
+      "Shaik Mansoor"
+    ],
+    [
+      "Audio post-production",
+      "Shaik Mansoor"
     ]
   ]
 }

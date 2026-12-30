@@ -1,0 +1,32 @@
+{
+  "title": "Leader",
+  "date": "2026",
+  "format": "Short series",
+  "language": "Tamil",
+  "categories": [
+    "kuku-tv"
+  ],
+  "studio": "Kuku TV",
+  "roles": [
+    "Audio post-production"
+  ],
+  "summary": "A Tamil drama in 44 short episodes. Vikramadhithyan comes home to his village and takes on the people who control it.",
+  "image": "key-leader.jpg",
+  "poster": "poster-leader.jpg",
+  "links": [
+    {
+      "label": "Watch the series",
+      "url": "https://kukutv.app/show/leader"
+    }
+  ],
+  "credits": [
+    [
+      "Platform",
+      "Kuku TV"
+    ],
+    [
+      "Audio post-production",
+      "Shaik Mansoor"
+    ]
+  ]
+}

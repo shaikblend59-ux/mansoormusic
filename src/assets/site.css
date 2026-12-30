@@ -50,6 +50,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero p{max-width:44ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
+.apps{list-style:none;display:flex;flex-wrap:wrap;gap:0 22px;padding:0;margin:18px 0 0}
+.apps a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}
+.apps a:hover{text-decoration:underline}
+.apps svg{width:20px;height:20px;fill:currentColor}
+
 /* stills */
 .still{display:block;overflow:hidden;position:relative;background:#1a1012;aspect-ratio:16/9}
 .still img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.03);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -141,6 +146,9 @@ a:hover>.still img,a:focus-visible>.still img{transform:scale(1.035);filter:none
 .covers.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .shorts{display:grid;gap:clamp(28px,4vw,56px)}
 .shorts .lead{margin-top:18px}
+.shorts .main{font-size:clamp(3.6rem,9vw,8rem);font-weight:800;font-stretch:75%;line-height:.86}
+.pale .posters span{color:#26304a}
+.pale .posters a:hover img{outline-color:#000}
 .posters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.8vw,26px)}
 .posters a{text-decoration:none}
 .posters img{width:100%;height:auto;outline:3px solid transparent;outline-offset:4px}

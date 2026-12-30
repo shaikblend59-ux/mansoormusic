@@ -4,10 +4,13 @@
   "format": "Short series",
   "language": "Telugu",
   "categories": [
-    "web-series"
+    "kuku-tv",
+    "background-scores"
   ],
-  "studio": "Kuku FM",
-  "roles": [],
+  "studio": "Kuku TV",
+  "roles": [
+    "Background score"
+  ],
   "summary": "A Telugu drama in 49 short episodes. Vaishnavi is insulted at home and at work, and nobody knows she is Doctor Nethra, the engineer the company depends on.",
   "image": "key-missamma-returns.jpg",
   "poster": "poster-missamma-returns.jpg",
@@ -20,7 +23,11 @@
   "credits": [
     [
       "Platform",
-      "Kuku FM"
+      "Kuku TV"
+    ],
+    [
+      "Background score",
+      "Shaik Mansoor"
     ]
   ]
 }

@@ -61,6 +61,6 @@ Run `node build.mjs --release`, then commit and push. This also updates the fini
 - Page text: `build.mjs`. Colours and type: the top of `src/assets/site.css`.
 - `node build.mjs --draft` shows notes where information is missing. The normal build hides them.
 
-## Add a Kuku FM series
+## Add a Kuku TV series
 
-Copy `src/content/projects/return-gift.json`. Put the wide image and the poster in `src/assets/img` and name them in `image` and `poster`. With `"studio": "Kuku FM"` and a poster, the series also appears in the Kuku FM section on the home page.
+Copy `src/content/projects/return-gift.json`. Put the wide image and the poster in `src/assets/img` and name them in `image` and `poster`. With the category `kuku-tv` and a poster, the series also appears in the Kuku TV section on the home page.

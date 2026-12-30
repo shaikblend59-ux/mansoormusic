@@ -38,7 +38,7 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 const tag = f => PREVIEW ? '' : '?v=' + createHash('sha1').update(fs.readFileSync(path.join(src, 'assets', f))).digest('hex').slice(0, 8); // new address when the file changes, so browsers fetch it
 let depth = 0;                                   // folders below the site root
 const root = () => '../'.repeat(depth);
-const to = (id, hash = '') => PREVIEW ? '#' + (hash || id || 'home') : (root() + ({ '': '', work: 'work/', music: 'music/', about: 'about/', contact: 'contact/' }[id] ?? `work/${id}/`) || './') + (hash ? '#' + hash : '');
+const to = (id, hash = '') => PREVIEW ? '#' + (hash || id || 'home') : (root() + ({ '': '', work: 'work/', music: 'music/', about: 'about/', contact: 'contact/', 'kuku-tv': 'kuku-tv/' }[id] ?? `work/${id}/`) || './') + (hash ? '#' + hash : '');
 const pic = f => root() + 'assets/img/' + f;
 
 // A project image: a local file if there is one, otherwise the YouTube thumbnail.
@@ -62,37 +62,46 @@ const spotlight = () => { const sp = site.links.find(l => l.label === 'Spotify')
 <div>${spotPlayer(releases[0].spotify)}${sp ? `<p class="foot"><a class="btn" href="${sp}">Follow on Spotify</a></p>` : ''}</div></div>`; };
 // Where to listen, in the owner's order: YouTube, Spotify, YouTube Music.
 const linkTo = l => site.links.find(x => x.label === l)?.url;
-const onYouTube = () => !songs.length ? '' : `<section class="band crimson" id="listen"><div class="wrap"><h2>Listen on YouTube</h2><p class="lead" style="margin-top:14px">Full songs. They keep playing in the corner while you look around.</p><ul class="songs">${songs.map(song).join('')}</ul>${linkTo('YouTube') ? `<p class="foot"><a class="btn" href="${linkTo('YouTube')}">Subscribe on YouTube</a></p>` : ''}</div></section>`;
+const onYouTube = () => !songs.length ? '' : `<section class="band crimson" id="listen"><div class="wrap"><h2>Songs on YouTube</h2><p class="lead" style="margin-top:14px">Full songs. They keep playing in the corner while you look around.</p><ul class="songs">${songs.map(song).join('')}</ul>${linkTo('YouTube') ? `<p class="foot"><a class="btn" href="${linkTo('YouTube')}">Subscribe on YouTube</a></p>` : ''}</div></section>`;
 const onSpotify = () => !releases.length ? '' : `<section class="band" id="spotify"><div class="wrap">${spotlight()}</div></section>`;
-const onYouTubeMusic = () => !songs.length || !linkTo('YouTube Music') ? '' : `<section class="band pale" id="youtube-music"><div class="wrap"><h2>Listen on YouTube Music</h2><p class="lead" style="margin-top:14px">Open a song in the app and add it to your library.</p><div class="covers four">${songs.filter(s => s.youtube).map(s => `<a href="https://music.youtube.com/watch?v=${s.youtube}">${has(s.cover) ? `<img src="${pic(s.cover)}" alt="" width="480" height="480" loading="lazy">` : ''}<strong>${h(s.title)}</strong><span>From ${h(s.project.title)}</span></a>`).join('')}</div><p class="foot"><a class="btn" href="${linkTo('YouTube Music')}">Open the artist page</a></p></div></section>`;
+const onYouTubeMusic = () => !songs.length || !linkTo('YouTube Music') ? '' : `<section class="band crimson" id="youtube-music"><div class="wrap"><h2>Listen on YouTube Music</h2><p class="lead" style="margin-top:14px">Open a song in the app and add it to your library.</p><div class="covers four">${songs.filter(s => s.youtube).map(s => `<a href="https://music.youtube.com/watch?v=${s.youtube}">${has(s.cover) ? `<img src="${pic(s.cover)}" alt="" width="480" height="480" loading="lazy">` : ''}<strong>${h(s.title)}</strong><span>From ${h(s.project.title)}</span></a>`).join('')}</div><p class="foot"><a class="btn" href="${linkTo('YouTube Music')}">Open the artist page</a></p></div></section>`;
 const listen = () => onYouTube() + onSpotify() + onYouTubeMusic();
 // Series with a poster, shown together on the home page.
 const poster = p => has(p.poster) ? `<img src="${pic(p.poster)}" alt="${h(p.title)} poster" width="640" height="937" loading="lazy">` : '';
-const shorts = () => { const s = projects.filter(p => p.studio === 'Kuku FM' && has(p.poster)).sort((a, b) => (b.roles?.length || 0) - (a.roles?.length || 0)); return !s.length ? '' : `<section class="band" id="kuku-fm"><div class="wrap shorts"><div><h2>Short series on Kuku FM</h2><p class="lead">Mansoor works on Telugu, Tamil and Kannada short series for Kuku FM.</p></div><div class="posters">${s.map(p => `<a href="${to(p.slug)}">${poster(p)}<strong>${h(p.title)}</strong><span>${h(p.roles?.length ? list(p.roles.map((r, i) => i ? r.toLowerCase() : r)) : p.language + ' series')}</span></a>`).join('')}</div></div></section>`; };
+const kuku = projects.filter(p => p.categories.includes('kuku-tv')).sort((a, b) => (b.roles?.length || 0) - (a.roles?.length || 0));
+const posters = ps => `<div class="posters">${ps.map(p => `<a href="${to(p.slug)}">${poster(p)}<strong>${h(p.title)}</strong><span>${h(p.roles?.length ? list(p.roles.map((r, i) => i ? r.toLowerCase() : r)) : p.language + ' series')}</span></a>`).join('')}</div>`;
+const kukuLead = 'Short series in Telugu, Tamil and Kannada, told in episodes of about two minutes.';
+const shorts = () => !kuku.length ? '' : `<section class="band pale" id="kuku-tv"><div class="wrap shorts"><div><h2 class="main">Kuku TV</h2><p class="lead">${kukuLead}</p></div>${posters(kuku.slice(0, 12))}<p><a class="btn" href="${to('kuku-tv')}">All ${kuku.length} Kuku TV series</a></p></div></section>`;
+const kukuPage = () => body('kuku-tv', `<div class="pagehead"><div class="wrap"><h1>Kuku TV</h1><p class="lead">${kukuLead}</p></div></div>
+${[...new Set(kuku.map(p => p.language))].sort((a, b) => kuku.filter(p => p.language === b).length - kuku.filter(p => p.language === a).length).map((l, i) => `<section class="band${i % 2 ? '' : ' pale'}"><div class="wrap shorts"><h2>${h(l)}</h2>${posters(kuku.filter(p => p.language === l))}</div></section>`).join('')}`);
 const roll = c => `<dl class="roll">${c.map(([k, v]) => `<dt>${h(k)}</dt><dd${v.includes(site.name) ? ' class="me"' : ''}>${h(v)}</dd>`).join('')}</dl>`;
 const ld = o => PREVIEW ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
 const person = { '@type': 'Person', '@id': url + '/#person', name: site.name, url: url + '/', image: url + '/assets/img/charminar.jpg', email: 'mailto:' + site.email, jobTitle: ['Film composer', 'Music producer', 'Sound designer'], address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' }, sameAs: site.links.map(l => l.url) };
 
 /* ---------- pages ---------- */
-const nav = id => `<header class="top"><a class="me" href="${to('')}">${h(site.name)}</a><nav aria-label="Main">${['work', 'music', 'about', 'contact'].map(k => `<a href="${to(k)}"${k === id ? ' aria-current="page"' : ''}>${cap(k)}</a>`).join('')}</nav></header>`;
+const nav = id => `<header class="top"><a class="me" href="${to('')}">${h(site.name)}</a><nav aria-label="Main">${['work', 'kuku-tv', 'music', 'about', 'contact'].map(k => `<a href="${to(k)}"${k === id ? ' aria-current="page"' : ''}>${k === 'kuku-tv' ? 'Kuku TV' : cap(k)}</a>`).join('')}</nav></header>`;
 const foot = id => `<footer>${id === 'contact' ? '' : `<a class="big" href="${to('contact')}">Bring me your film</a>`}<div><a href="mailto:${site.email}">${site.email}</a>${site.links.map(l => `<a href="${l.url}">${h(l.label)}</a>`).join('')}<span>${h(site.city)}</span></div></footer>`;
 const body = (id, main) => `${nav(id)}<main id="main" tabindex="-1">${main}</main>${foot(id)}`;
 
 const reel = () => site.showreel?.youtube ? `<section class="film" id="showreel"><a class="screen" href="${yt(site.showreel.youtube)}" data-play="${site.showreel.youtube}" data-mode="film" data-title="${h(site.showreel.title)}">${art({ title: 'Showreel', format: 'Showreel', video: site.showreel.youtube }) || `<img src="${pic('window.jpg')}" alt="">`}<span class="btn"><i class="tri"></i>Play the showreel</span></a></section>` : '';
 
+const glyph = { YouTube: '<path d="M7 5v14l12-7z"/>', Spotify: '<path d="M4 9h2v6H4zM9 5h2v14H9zM14 8h2v8h-2zM19 10h2v4h-2z"/>', 'YouTube Music': '<path d="M9 4v10.2a3.4 3.4 0 1 0 2 3.1V8h6V4z"/>' };
+const apps = () => `<ul class="apps">${Object.keys(glyph).filter(linkTo).map(l => `<li><a href="${linkTo(l)}"><svg viewBox="0 0 24 24" aria-hidden="true">${glyph[l]}</svg>${l}</a></li>`).join('')}</ul>`;
 const home = () => {
   const [a, ...rest] = featured;
   return body('', `
 <section class="hero"><picture><source media="(max-width:820px)" srcset="${pic('studio-m.jpg')}"><img src="${pic('studio.jpg')}" alt="Shaik Mansoor in profile at a mixing desk, lit by the studio monitors" width="2048" height="1364" fetchpriority="high"></picture>
-<div><h1>Shaik Mansoor</h1><p class="role">Film composer, music producer and sound designer</p><p>Background scores and songs for Telugu cinema, web series and independent film, written and produced in Hyderabad.</p>
-<div class="acts"><a class="btn" ${site.showreel?.youtube ? `href="${yt(site.showreel.youtube)}" data-play="${site.showreel.youtube}" data-mode="film" data-title="Showreel"><i class="tri"></i>Play showreel` : releases.length ? `href="#listen"><i class="tri"></i>Listen` : `href="${to('work')}">See the work`}</a><a class="btn line" href="${to('contact')}">Work with me</a></div></div></section>
-${listen()}
-${shorts()}
+<div><h1>Shaik Mansoor</h1><p class="role">Film Composer, Music Producer and Sound Designer</p><p>Background scores and songs for Telugu cinema, web series and independent film, written and produced in Hyderabad.</p>
+<div class="acts"><a class="btn" ${site.showreel?.youtube ? `href="${yt(site.showreel.youtube)}" data-play="${site.showreel.youtube}" data-mode="film" data-title="Showreel"><i class="tri"></i>Play showreel` : releases.length ? `href="#listen"><i class="tri"></i>Listen` : `href="${to('work')}">See the work`}</a><a class="btn line" href="${to('contact')}">Work with me</a></div>${apps()}</div></section>
+${onYouTube()}
 ${reel()}
-<section class="band"><div class="wrap"><h2>Selected works</h2>
+<section class="band" id="films"><div class="wrap"><h2>Films on YouTube</h2><p class="lead" style="margin-top:14px">Feature films, short films and web series he has scored.</p>
 ${a ? `<div class="lede"><a class="card" href="${to(a.slug)}">${still(a, { file: a.still || a.image })}<div>${a.titleTelugu ? `<p class="te" lang="te">${h(a.titleTelugu)}</p>` : ''}<h3>${h(a.title)}</h3><p class="mute">${h(a.format)}, ${year(a)}</p><p style="color:inherit;font-size:1rem;margin-top:14px">${h(a.summary)}</p></div></a></div>` : ''}
 <div class="duo">${rest.map(p => card(p, { file: p.still || p.image })).join('')}</div>
-<p class="foot"><a class="btn line" href="${to('work')}">All ${projects.length} projects</a></p></div></section>
+<p class="foot"><a class="btn line" href="${to('work')}">All films and series</a></p></div></section>
+${shorts()}
+${onSpotify()}
+${onYouTubeMusic()}
 <section class="band pale"><div class="wrap split"><img src="${pic('charminar.jpg')}" alt="Shaik Mansoor in a cap and denim jacket at night, with the lit Charminar behind him" width="1098" height="1465" loading="lazy"><div><h2>A composer who starts with the scene</h2>
 <p class="lead">Mansoor scores films first and makes independent music alongside them. Both come from Hyderabad, and both carry the city’s mix: Carnatic melody, Telugu film song, jazz harmony and electronic production.</p>
 <p>His screen work covers romance, comedy and family drama, from ten-minute shorts to full-length features.</p><p><a class="btn" href="${to('about')}">About Mansoor</a></p></div></div></section>
@@ -105,10 +114,12 @@ function directors() {
 }
 
 const work = () => {
-  const years = [...new Set(projects.map(year))], used = cats.filter(c => projects.some(p => p.categories.includes(c.id)));
-  return body('work', `<div class="pagehead"><div class="wrap"><h1>Work</h1><p class="lead">Films, series and independent releases since ${years.at(-1)}.</p>
+  const kk = p => p.categories.includes('kuku-tv'), own = p => p.categories.includes('independent-music'), films = projects.filter(p => !kk(p) && !own(p)), years = [...new Set(films.map(year))];
+  const part = (name, ps) => !ps.length ? '' : `<section class="year"><h2>${name}</h2><div class="grid">${ps.map(p => card(p)).join('')}</div></section>`;
+  const used = cats.filter(c => projects.some(p => p.categories.includes(c.id)));
+  return body('work', `<div class="pagehead"><div class="wrap"><h1>Work</h1><p class="lead">Films, series and independent releases since ${year(projects.at(-1))}.</p>
 <div class="chips" role="group" aria-label="Filter projects"><button aria-pressed="true" value="">Everything</button>${used.map(c => `<button aria-pressed="false" value="${c.id}">${h(c.name)}</button>`).join('')}</div><p id="count" class="mute" aria-live="polite">${projects.length} projects</p></div></div>
-${years.map(y => `<section class="year"><h2>${y}</h2><div class="grid">${projects.filter(p => year(p) === y).map(p => card(p)).join('')}</div></section>`).join('')}`);
+${years.map(y => part(y, films.filter(p => year(p) === y))).join('')}${part('Kuku TV', kuku)}${part('Music', projects.filter(own))}`);
 };
 
 const people = p => new Set((p.credits || []).flatMap(([, v]) => v.split(', ')).filter(n => n !== site.name));
@@ -119,7 +130,7 @@ function related(p) {
 const project = p => {
   const what = p.videoLabel || ({ 'Feature film': 'film', Film: 'film', 'Short film': 'film', 'Web series': 'series' }[p.format] || 'track');
   const i = art(p, { file: p.still || p.image, big: true, eager: true });
-  return body('work', `<article><${p.video ? `a href="${yt(p.video)}" data-play="${p.video}" data-mode="film" data-title="${h(p.title)}"` : 'div'} class="screen${i ? '' : ' type'}">${i}${p.video ? `<span class="btn"><i class="tri"></i>${what === 'track' ? 'Play' : 'Watch'} the ${what}</span></a>` : '</div>'}
+  return body(p.categories.includes('kuku-tv') ? 'kuku-tv' : 'work', `<article><${p.video ? `a href="${yt(p.video)}" data-play="${p.video}" data-mode="film" data-title="${h(p.title)}"` : 'div'} class="screen${i ? '' : ' type'}">${i}${p.video ? `<span class="btn"><i class="tri"></i>${what === 'track' ? 'Play' : 'Watch'} the ${what}</span></a>` : '</div>'}
 <div class="title wrap"><div><h1>${h(p.title)}</h1>${p.titleTelugu ? `<p class="te" lang="te">${h(p.titleTelugu)}</p>` : ''}</div>
 <div><p class="lead">${h(p.summary)}</p><dl class="facts">${p.roles?.length ? `<dt>Role</dt><dd>${h(list(p.roles.map((r, i) => i ? r.toLowerCase() : r)))}</dd>` : ''}${p.language ? `<dt>Language</dt><dd>${h(p.language)}</dd>` : ''}<dt>Format</dt><dd>${h(p.format)}</dd><dt>Released</dt><dd>${year(p)}</dd>${p.runtime ? `<dt>${p.videoLabel ? cap(p.videoLabel) : 'Length'}</dt><dd>${length(p.runtime)}</dd>` : ''}${p.studio ? `<dt>${/independent/.test(p.categories) ? 'Released as' : 'Channel'}</dt><dd>${h(p.studio)}</dd>` : ''}</dl>
 ${p.links?.length ? `<div class="acts">${p.links.map(l => `<a class="btn line" href="${h(l.url)}">${h(l.label)}</a>`).join('')}</div>` : ''}
@@ -140,7 +151,7 @@ ${listen()}
 const about = () => body('about', `<div class="pagehead"><div class="wrap"><h1>About</h1></div></div>
 <section class="band pale"><div class="wrap split"><img src="${pic('charminar.jpg')}" alt="Shaik Mansoor in front of the Charminar at night" width="1098" height="1465"><div class="prose">
 <p class="lead">Shaik Mansoor is a music composer from Hyderabad who mostly scores films and makes his own independent music.</p>
-<p>He began by producing for rappers and vocalists as The Zomb Music, and has worked as a freelance composer and audio specialist since 2021, the year he completed a degree in mass communication. The earliest film scores collected here were released in 2022. Since then he has scored features, short films and web series for South Indian Logic, Sainma Creations, Sira Studios and others. He also works on Telugu, Tamil and Kannada short series for <a href="https://kukutv.app/">Kuku FM</a> with the production house <a href="https://www.instagram.com/maverickmedia.works/">Maverick Media</a>.</p>
+<p>He began by producing for rappers and vocalists as The Zomb Music, and has worked as a freelance composer and audio specialist since 2021, the year he completed a degree in mass communication. The earliest film scores collected here were released in 2022. Since then he has scored features, short films and web series for South Indian Logic, Sainma Creations, Sira Studios and others. He also works on Telugu, Tamil and Kannada short series for <a href="${to('kuku-tv')}">Kuku TV</a>.</p>
 <p>On many projects he handles the music from first sketch to final delivery: composing, producing and mixing it himself.</p></div></div></section>
 <img class="wide" src="${pic('window.jpg')}" alt="Shaik Mansoor standing before a barred window in a tiled room" width="1120" height="748" loading="lazy">
 <section class="band"><div class="wrap cols"><div class="prose"><h2>Telling the story in music</h2><p>A cue is written for one scene, not for a genre. What the characters know, what they are hiding and how the scene hands over to the next one decide the tempo and the instruments.</p><p>That can mean a solo violin over low strings for grief, a pulsing bass for tension, or a full song when the story has earned one.</p></div>
@@ -159,8 +170,9 @@ const contact = () => body('contact', `<div class="pagehead"><div class="wrap"><
 /* ---------- write ---------- */
 const dockHtml = `<div id="dock" role="region" aria-label="Player" hidden><div id="box" style="display:block;padding:0"></div><div><b id="now"></b><button id="prev">Back</button><button id="nextt">Next</button><button id="size">Enlarge</button><button id="shut">Close</button></div></div>`;
 const T = {
-  '': [`${site.name} | Film composer and sound designer in Hyderabad`, 'Shaik Mansoor is an Indian film composer, music producer and sound designer in Hyderabad, writing background scores and original songs for Telugu films, web series and independent cinema.', home],
+  '': [`${site.name} | Film Composer, Music Producer and Sound Designer`, 'Shaik Mansoor is an Indian film composer, music producer and sound designer in Hyderabad, writing background scores and original songs for Telugu films, web series and independent cinema.', home],
   work: [`Work | ${site.name}, Telugu film music composer`, `Films, short films, web series and independent music scored or produced by ${site.name}, with credits and full films to watch.`, work],
+  'kuku-tv': [`Kuku TV series | ${site.name}`, `Telugu, Tamil and Kannada short series on Kuku TV with music and audio work by ${site.name}.`, kukuPage],
   music: [`Music and soundtracks | ${site.name}`, 'Original film songs and independent releases by Shaik Mansoor: Nuvve Nuvve, Cheliye, Sagiponi, Maruvanu and The Zomb Music catalogue.', music],
   about: [`About | ${site.name}, film composer`, 'Shaik Mansoor is a freelance film composer from Hyderabad working in Telugu cinema, Carnatic-inspired melody, jazz and electronic production.', about],
   contact: [`Contact | ${site.name}`, 'Hire Shaik Mansoor for a background score, original song or sound design. Email, phone and project enquiry form.', contact],
@@ -218,7 +230,7 @@ if (EMBED) {
 console.log(`Built ${pages.length} pages into ${path.basename(out)}/${all.length - projects.length ? ` (${all.length - projects.length} draft left out)` : ''}`);
 // --release also puts the finished site at the top of the folder, where GitHub's "Deploy from a branch" mode looks for it.
 if (process.argv.includes('--release') && !PREVIEW) {
-  for (const d of ['assets', 'work', 'music', 'about', 'contact']) fs.rmSync(path.join(here, d), { recursive: true, force: true });
+  for (const d of ['assets', 'work', 'kuku-tv', 'music', 'about', 'contact']) fs.rmSync(path.join(here, d), { recursive: true, force: true });
   fs.cpSync(out, here, { recursive: true });
 }
 if (!PREVIEW && !LIVE) console.log('Note: set "url" in src/content/site.json to your real address, then build again. The sitemap, canonical links, share images and structured data need it.');
