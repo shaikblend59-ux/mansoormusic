@@ -6,7 +6,7 @@
   "categories": [
     "web-series"
   ],
-  "studio": "Kuku TV",
+  "studio": "Kuku FM",
   "roles": [
     "Audio quality control"
   ],
@@ -15,22 +15,14 @@
   "poster": "poster-varasudu.jpg",
   "links": [
     {
-      "label": "Watch on Kuku TV",
+      "label": "Watch the series",
       "url": "https://kukutv.app/show/varasudu"
-    },
-    {
-      "label": "Maverick Media on Instagram",
-      "url": "https://www.instagram.com/maverickmedia.works/"
     }
   ],
   "credits": [
     [
       "Platform",
-      "Kuku TV"
-    ],
-    [
-      "Production house",
-      "Maverick Media"
+      "Kuku FM"
     ],
     [
       "Audio QC",

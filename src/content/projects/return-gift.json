@@ -6,7 +6,7 @@
     "web-series",
     "background-scores"
   ],
-  "studio": "Kuku TV",
+  "studio": "Kuku FM",
   "roles": [
     "Scene music",
     "Audio quality control"
@@ -16,22 +16,14 @@
   "poster": "poster-return-gift.jpg",
   "links": [
     {
-      "label": "Watch on Kuku TV",
+      "label": "Watch the series",
       "url": "https://kukutv.app/show/return-gift"
-    },
-    {
-      "label": "Maverick Media on Instagram",
-      "url": "https://www.instagram.com/maverickmedia.works/"
     }
   ],
   "credits": [
     [
       "Platform",
-      "Kuku TV"
-    ],
-    [
-      "Production house",
-      "Maverick Media"
+      "Kuku FM"
     ],
     [
       "Scene music and audio QC",

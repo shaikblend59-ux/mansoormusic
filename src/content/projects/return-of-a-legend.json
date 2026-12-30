@@ -6,29 +6,21 @@
   "categories": [
     "web-series"
   ],
-  "studio": "Kuku TV",
+  "studio": "Kuku FM",
   "roles": [],
   "summary": "A Tamil revenge drama in 45 short episodes. Aadhiran comes to the city to break the gambling ring that killed his parents.",
   "image": "key-return-of-a-legend.jpg",
   "poster": "poster-return-of-a-legend.jpg",
   "links": [
     {
-      "label": "Watch on Kuku TV",
+      "label": "Watch the series",
       "url": "https://kukutv.app/show/return-of-a-legend"
-    },
-    {
-      "label": "Maverick Media on Instagram",
-      "url": "https://www.instagram.com/maverickmedia.works/"
     }
   ],
   "credits": [
     [
       "Platform",
-      "Kuku TV"
-    ],
-    [
-      "Production house",
-      "Maverick Media"
+      "Kuku FM"
     ]
   ]
 }

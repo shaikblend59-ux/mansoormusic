@@ -6,29 +6,21 @@
   "categories": [
     "web-series"
   ],
-  "studio": "Kuku TV",
+  "studio": "Kuku FM",
   "roles": [],
   "summary": "A Tamil drama in 48 short episodes. The owner of Ira Airlines goes undercover as ground crew to see how his staff treat people.",
   "image": "key-first-class-billionaire.jpg",
   "poster": "poster-first-class-billionaire.jpg",
   "links": [
     {
-      "label": "Watch on Kuku TV",
+      "label": "Watch the series",
       "url": "https://kukutv.app/show/first-class-billionaire"
-    },
-    {
-      "label": "Maverick Media on Instagram",
-      "url": "https://www.instagram.com/maverickmedia.works/"
     }
   ],
   "credits": [
     [
       "Platform",
-      "Kuku TV"
-    ],
-    [
-      "Production house",
-      "Maverick Media"
+      "Kuku FM"
     ]
   ]
 }
