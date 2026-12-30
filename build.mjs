@@ -5,6 +5,7 @@
 //   node build.mjs --preview  one self-contained page in preview/ (videos open on YouTube)
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), src = path.join(here, 'src');
@@ -34,6 +35,7 @@ const yt = id => `https://youtu.be/${id}`;
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
 const cap = s => s[0].toUpperCase() + s.slice(1);
 
+const tag = f => PREVIEW ? '' : '?v=' + createHash('sha1').update(fs.readFileSync(path.join(src, 'assets', f))).digest('hex').slice(0, 8); // new address when the file changes, so browsers fetch it
 let depth = 0;                                   // folders below the site root
 const root = () => '../'.repeat(depth);
 const to = (id, hash = '') => PREVIEW ? '#' + (hash || id || 'home') : (root() + ({ '': '', work: 'work/', music: 'music/', about: 'about/', contact: 'contact/' }[id] ?? `work/${id}/`) || './') + (hash ? '#' + hash : '');
@@ -178,8 +180,8 @@ ${pages.slice(1).map(p => `<template id="p-${p.id}" data-title="${h(p.title)}">$
 <html lang="en"><head><meta charset="utf-8"><title>${h(p.title)}</title>${common}
 <meta name="description" content="${h(p.desc)}">${p.file ? '<meta name="robots" content="noindex">' : LIVE ? `<link rel="canonical" href="${u}">` : ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${h(site.name)}"><meta property="og:title" content="${h(p.title)}"><meta property="og:description" content="${h(p.desc)}">${LIVE ? `<meta property="og:url" content="${u}"><meta property="og:image" content="${url}/assets/img/${p.img}">` : ''}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root()}assets/img/icon.jpg"><link rel="preload" href="${root()}assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${root()}assets/site.css">${p.ld && LIVE ? ld(p.ld) : ''}</head><body>
-<a class="skip" href="#main">Skip to content</a><div id="page">${p.fn()}</div>${dockHtml}<script src="${root()}assets/site.js" defer></script></body></html>`);
+<link rel="icon" href="${root()}assets/img/icon.jpg"><link rel="preload" href="${root()}assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${root()}assets/site.css${tag('site.css')}">${p.ld && LIVE ? ld(p.ld) : ''}</head><body>
+<a class="skip" href="#main">Skip to content</a><div id="page">${p.fn()}</div>${dockHtml}<script src="${root()}assets/site.js${tag('site.js')}" defer></script></body></html>`);
   };
   pages.forEach(write);
   // 404 can be served at any depth, so it carries absolute addresses.

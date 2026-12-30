@@ -49,6 +49,10 @@ Or on github.com: open `src/content/projects`, choose Add file, name it `film-ti
 - A song can play your own file: use `"src": "song.mp3"` in place of `youtube` and put the file in `src/assets/audio`.
 - `"draft": true` keeps a project off the site.
 
+## Publish by hand
+
+Run `node build.mjs --release`, then commit and push. This also updates the finished pages kept at the top of this folder, which GitHub serves in "Deploy from a branch" mode.
+
 ## Other changes
 
 - Email, phone, social links and showreel: `src/content/site.json`
