@@ -76,14 +76,14 @@ const kukuPage = () => body('kuku-tv', `<div class="pagehead"><div class="wrap">
 ${[...new Set(kuku.map(p => p.language))].sort((a, b) => kuku.filter(p => p.language === b).length - kuku.filter(p => p.language === a).length).map((l, i) => `<section class="band${i % 2 ? '' : ' pale'}"><div class="wrap shorts"><h2>${h(l)}</h2>${posters(kuku.filter(p => p.language === l))}</div></section>`).join('')}`);
 const roll = c => `<dl class="roll">${c.map(([k, v]) => `<dt>${h(k)}</dt><dd${v.includes(site.name) ? ' class="me"' : ''}>${h(v)}</dd>`).join('')}</dl>`;
 const ld = o => PREVIEW ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
-const person = { '@type': 'Person', '@id': url + '/#person', name: site.name, url: url + '/', image: url + '/assets/img/charminar.jpg', email: 'mailto:' + site.email, jobTitle: ['Film composer', 'Music producer', 'Sound designer'], address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' }, sameAs: site.links.map(l => l.url) };
+const person = { '@type': 'Person', '@id': url + '/#person', name: site.name, url: url + '/', image: url + '/assets/img/studio.jpg', email: 'mailto:' + site.email, jobTitle: ['Film composer', 'Music producer', 'Sound designer'], address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' }, sameAs: site.links.map(l => l.url) };
 
 /* ---------- pages ---------- */
 const nav = id => `<header class="top"><a class="me" href="${to('')}">${h(site.name)}</a><nav aria-label="Main">${['work', 'kuku-tv', 'music', 'about', 'contact'].map(k => `<a href="${to(k)}"${k === id ? ' aria-current="page"' : ''}>${k === 'kuku-tv' ? 'Kuku TV' : cap(k)}</a>`).join('')}</nav></header>`;
 const foot = id => `<footer>${id === 'contact' ? '' : `<a class="big" href="${to('contact')}">Bring me your film</a>`}<div><a href="mailto:${site.email}">${site.email}</a>${site.links.map(l => `<a href="${l.url}">${h(l.label)}</a>`).join('')}<span>${h(site.city)}</span></div></footer>`;
 const body = (id, main) => `${nav(id)}<main id="main" tabindex="-1">${main}</main>${foot(id)}`;
 
-const reel = () => site.showreel?.youtube ? `<section class="film" id="showreel"><a class="screen" href="${yt(site.showreel.youtube)}" data-play="${site.showreel.youtube}" data-mode="film" data-title="${h(site.showreel.title)}">${art({ title: 'Showreel', format: 'Showreel', video: site.showreel.youtube }) || `<img src="${pic('window.jpg')}" alt="">`}<span class="btn"><i class="tri"></i>Play the showreel</span></a></section>` : '';
+const reel = () => site.showreel?.youtube ? `<section class="film" id="showreel"><a class="screen" href="${yt(site.showreel.youtube)}" data-play="${site.showreel.youtube}" data-mode="film" data-title="${h(site.showreel.title)}">${art({ title: 'Showreel', format: 'Showreel', video: site.showreel.youtube }) || `<img src="${pic('studio.jpg')}" alt="">`}<span class="btn"><i class="tri"></i>Play the showreel</span></a></section>` : '';
 
 const glyph = { YouTube: '<path d="M7 5v14l12-7z"/>', Spotify: '<path d="M4 9h2v6H4zM9 5h2v14H9zM14 8h2v8h-2zM19 10h2v4h-2z"/>', 'YouTube Music': '<path d="M9 4v10.2a3.4 3.4 0 1 0 2 3.1V8h6V4z"/>' };
 const apps = () => `<ul class="apps">${Object.keys(glyph).filter(linkTo).map(l => `<li><a href="${linkTo(l)}"><svg viewBox="0 0 24 24" aria-hidden="true">${glyph[l]}</svg>${l}</a></li>`).join('')}</ul>`;
@@ -102,7 +102,7 @@ ${onYouTube()}
 ${shorts()}
 ${onSpotify()}
 ${onYouTubeMusic()}
-<section class="band pale"><div class="wrap split"><img src="${pic('charminar.jpg')}" alt="Shaik Mansoor in a cap and denim jacket at night, with the lit Charminar behind him" width="1098" height="1465" loading="lazy"><div><h2>A composer who starts with the scene</h2>
+<section class="band pale"><div class="wrap split"><img src="${pic('console.jpg')}" alt="A lit mixing console and two screens in a dark mixing room" width="1100" height="1336" loading="lazy"><div><h2>A composer who starts with the scene</h2>
 <p class="lead">Mansoor scores films first and makes independent music alongside them. Both come from Hyderabad, and both carry the city’s mix: Carnatic melody, Telugu film song, jazz harmony and electronic production.</p>
 <p>His screen work covers romance, comedy and family drama, from ten-minute shorts to full-length features.</p><p><a class="btn" href="${to('about')}">About Mansoor</a></p></div></div></section>
 <section class="band center"><div class="wrap"><h2>Directors he has scored for</h2>${roll(directors())}</div></section>`);
@@ -149,14 +149,14 @@ ${listen()}
 };
 
 const about = () => body('about', `<div class="pagehead"><div class="wrap"><h1>About</h1></div></div>
-<section class="band pale"><div class="wrap split"><img src="${pic('charminar.jpg')}" alt="Shaik Mansoor in front of the Charminar at night" width="1098" height="1465"><div class="prose">
+<section class="band pale"><div class="wrap split"><img src="${pic('session.jpg')}" alt="Two people working on a recording session in a studio with yellow and grey acoustic panels" width="1100" height="1359"><div class="prose">
 <p class="lead">Shaik Mansoor is a music composer from Hyderabad who mostly scores films and makes his own independent music.</p>
 <p>He began by producing for rappers and vocalists as The Zomb Music, and has worked as a freelance composer and audio specialist since 2021, the year he completed a degree in mass communication. The earliest film scores collected here were released in 2022. Since then he has scored features, short films and web series for South Indian Logic, Sainma Creations, Sira Studios and others. He also works on Telugu, Tamil and Kannada short series for <a href="${to('kuku-tv')}">Kuku TV</a>.</p>
 <p>On many projects he handles the music from first sketch to final delivery: composing, producing and mixing it himself.</p></div></div></section>
-<img class="wide" src="${pic('window.jpg')}" alt="Shaik Mansoor standing before a barred window in a tiled room" width="1120" height="748" loading="lazy">
+<img class="wide" src="${pic('theatre.jpg')}" alt="Four people in a mixing theatre, in front of the title card of the film Gayatri Vasantham" width="2016" height="1134" loading="lazy">
 <section class="band"><div class="wrap cols"><div class="prose"><h2>Telling the story in music</h2><p>A cue is written for one scene, not for a genre. What the characters know, what they are hiding and how the scene hands over to the next one decide the tempo and the instruments.</p><p>That can mean a solo violin over low strings for grief, a pulsing bass for tension, or a full song when the story has earned one.</p></div>
 <div class="prose"><h2>What he draws on</h2><p>Telugu film song and South Indian melody come first, with Carnatic phrasing and violin close behind. Telangana folk rhythm and Hyderabadi Marfa drums sit beside jazz harmony, indie fusion and electronic production.</p>${todo('two or three composers or records that shaped you. Names make this section yours, so I have not guessed them.')}</div></div></section>
-<div class="photos">${[['keys', 'Mansoor playing a keyboard'], ['desk', 'A keyboard and laptop running a music session beside a second screen showing a film'], ['notes', 'Mansoor writing notes on printed pages'], ['reading', 'Mansoor sitting beside his keyboard in blue light']].map(([f, a]) => `<img src="${pic(f + '.jpg')}" alt="${a}" width="558" height="558" loading="lazy">`).join('')}</div>
+<div class="photos">${[['room', 'A music studio with keyboards, two screens of music software and a film playing on the wall'], ['keys', 'Mansoor playing a keyboard'], ['desk', 'A keyboard and laptop running a music session beside a second screen showing a film'], ['reading', 'Mansoor sitting beside his keyboard in blue light']].map(([f, a]) => `<img src="${pic(f + '.jpg')}" alt="${a}" width="558" height="558" loading="lazy">`).join('')}</div>
 <section class="band center"><div class="wrap"><h2>What he does</h2>${roll([['Composition', 'Themes, background score, songs, orchestration'], ['Songwriting', 'Telugu lyrics and melody'], ['Production', 'Arrangement, MIDI programming, electronic production'], ['Sound design', 'Textures, atmospheres, Foley'], ['Dialogue', 'Editing and clean-up'], ['Finishing', 'Mixing, mastering, stems for delivery'], ['Works across', 'Film, web series, advertising, podcasts, animation, games']])}<p class="foot"><a class="btn" href="${to('contact')}">Start a project</a></p></div></section>`);
 
 const contact = () => body('contact', `<div class="pagehead"><div class="wrap"><h1>Contact</h1><p class="lead">For directors, producers, production houses, agencies, music supervisors and artists, in India and abroad.</p></div></div>

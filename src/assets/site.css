@@ -165,7 +165,7 @@ a:hover>.still img,a:focus-visible>.still img{transform:scale(1.035);filter:none
 /* about, contact */
 .photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .photos img{width:100%;aspect-ratio:1;object-fit:cover}
-.wide{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 58%}
+.wide{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 4%}
 .prose>*+*{margin-top:20px}
 .prose h2{margin-bottom:26px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}
@@ -201,7 +201,7 @@ footer div a{min-height:44px;display:inline-flex;align-items:center}
  .hero>picture img{object-position:50% 0;height:74%}
  .hero>picture::after{background:linear-gradient(180deg,#000a 0,#0000 20%,#0000 34%,#000 70%)}
  .spotlight,.lede,.split,.title,.cols,.year,.shorts,.withposter{grid-template-columns:minmax(0,1fr)}
- .lede .still{aspect-ratio:16/9}
+ .lede .still,.wide{aspect-ratio:16/9}
  .duo>*{grid-column:1/-1!important}
  .grid,.next{grid-template-columns:repeat(2,minmax(0,1fr))}
  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
