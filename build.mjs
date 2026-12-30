@@ -91,7 +91,7 @@ const home = () => {
   const [a, ...rest] = featured;
   return body('', `
 <section class="hero"><picture><source media="(max-width:820px)" srcset="${pic('studio-m.jpg')}"><img src="${pic('studio.jpg')}" alt="Shaik Mansoor in profile at a mixing desk, lit by the studio monitors" width="2048" height="1364" fetchpriority="high"></picture>
-<div><h1>Shaik Mansoor</h1><p class="role">Film Composer, Music Producer and Sound Designer</p><p>Background scores and songs for Telugu cinema, web series and independent film, written and produced in Hyderabad.</p>
+<div><h1>Shaik Mansoor</h1><p class="role">Film Composer, Music Producer and Sound Designer</p><p>Background scores and songs for Indian cinema, web series and independent film, written and produced in Hyderabad.</p>
 <div class="acts"><a class="btn" ${site.showreel?.youtube ? `href="${yt(site.showreel.youtube)}" data-play="${site.showreel.youtube}" data-mode="film" data-title="Showreel"><i class="tri"></i>Play showreel` : releases.length ? `href="#listen"><i class="tri"></i>Listen` : `href="${to('work')}">See the work`}</a><a class="btn line" href="${to('contact')}">Work with me</a></div>${apps()}</div></section>
 ${reel()}
 <section class="band" id="films"><div class="wrap"><h2>Films on YouTube</h2><p class="lead" style="margin-top:14px">Feature films, short films and web series he has scored.</p>
@@ -103,7 +103,7 @@ ${shorts()}
 ${onSpotify()}
 ${onYouTubeMusic()}
 <section class="band pale"><div class="wrap split"><img src="${pic('console.jpg')}" alt="A lit mixing console and two screens in a dark mixing room" width="1100" height="1336" loading="lazy"><div><h2>A composer who starts with the scene</h2>
-<p class="lead">Mansoor scores films first and makes independent music alongside them. Both come from Hyderabad, and both carry the city’s mix: Carnatic melody, Telugu film song, jazz harmony and electronic production.</p>
+<p class="lead">Mansoor scores films first and makes independent music alongside them. Both come from Hyderabad, and both carry the city’s mix: Carnatic melody, Indian film song, jazz harmony and electronic production.</p>
 <p>His screen work covers romance, comedy and family drama, from ten-minute shorts to full-length features.</p><p><a class="btn" href="${to('about')}">About Mansoor</a></p></div></div></section>
 <section class="band center"><div class="wrap"><h2>Directors he has scored for</h2>${roll(directors())}</div></section>`);
 };
@@ -155,9 +155,9 @@ const about = () => body('about', `<div class="pagehead"><div class="wrap"><h1>A
 <p>On many projects he handles the music from first sketch to final delivery: composing, producing and mixing it himself.</p></div></div></section>
 <img class="wide" src="${pic('theatre.jpg')}" alt="Four people in a mixing theatre, in front of the title card of the film Gayatri Vasantham" width="2016" height="1134" loading="lazy">
 <section class="band"><div class="wrap cols"><div class="prose"><h2>Telling the story in music</h2><p>A cue is written for one scene, not for a genre. What the characters know, what they are hiding and how the scene hands over to the next one decide the tempo and the instruments.</p><p>That can mean a solo violin over low strings for grief, a pulsing bass for tension, or a full song when the story has earned one.</p></div>
-<div class="prose"><h2>What he draws on</h2><p>Telugu film song and South Indian melody come first, with Carnatic phrasing and violin close behind. Telangana folk rhythm and Hyderabadi Marfa drums sit beside jazz harmony, indie fusion and electronic production.</p>${todo('two or three composers or records that shaped you. Names make this section yours, so I have not guessed them.')}</div></div></section>
+<div class="prose"><h2>What he draws on</h2><p>Indian film song and South Indian melody come first, with Carnatic phrasing and violin close behind. Telangana folk rhythm and Hyderabadi Marfa drums sit beside jazz harmony, indie fusion and electronic production.</p>${todo('two or three composers or records that shaped you. Names make this section yours, so I have not guessed them.')}</div></div></section>
 <div class="photos">${[['room', 'A music studio with keyboards, two screens of music software and a film playing on the wall'], ['keys', 'Mansoor playing a keyboard'], ['desk', 'A keyboard and laptop running a music session beside a second screen showing a film'], ['reading', 'Mansoor sitting beside his keyboard in blue light']].map(([f, a]) => `<img src="${pic(f + '.jpg')}" alt="${a}" width="558" height="558" loading="lazy">`).join('')}</div>
-<section class="band center"><div class="wrap"><h2>What he does</h2>${roll([['Composition', 'Themes, background score, songs, orchestration'], ['Songwriting', 'Telugu lyrics and melody'], ['Production', 'Arrangement, MIDI programming, electronic production'], ['Sound design', 'Textures, atmospheres, Foley'], ['Dialogue', 'Editing and clean-up'], ['Finishing', 'Mixing, mastering, stems for delivery'], ['Works across', 'Film, web series, advertising, podcasts, animation, games']])}<p class="foot"><a class="btn" href="${to('contact')}">Start a project</a></p></div></section>`);
+<section class="band center"><div class="wrap"><h2>What he does</h2>${roll([['Composition', 'Themes, background score, songs, orchestration'], ['Songwriting', 'Lyrics and melody'], ['Production', 'Arrangement, MIDI programming, electronic production'], ['Sound design', 'Textures, atmospheres, Foley'], ['Dialogue', 'Editing and clean-up'], ['Finishing', 'Mixing, mastering, stems for delivery'], ['Works across', 'Film, web series, advertising, podcasts, animation, games']])}<p class="foot"><a class="btn" href="${to('contact')}">Start a project</a></p></div></section>`);
 
 const contact = () => body('contact', `<div class="pagehead"><div class="wrap"><h1>Contact</h1><p class="lead">For directors, producers, production houses, agencies, music supervisors and artists, in India and abroad.</p></div></div>
 <section class="band crimson"><div class="wrap cols"><div><p>Email</p><p><a class="mail" href="mailto:${site.email}">${site.email}</a></p><p style="margin-top:22px">Phone</p><p><a class="mail" href="tel:${site.phone.replace(/ /g, '')}">${site.phone}</a></p>
@@ -170,11 +170,11 @@ const contact = () => body('contact', `<div class="pagehead"><div class="wrap"><
 /* ---------- write ---------- */
 const dockHtml = `<div id="dock" role="region" aria-label="Player" hidden><div id="box" style="display:block;padding:0"></div><div><b id="now"></b><button id="prev">Back</button><button id="nextt">Next</button><button id="size">Enlarge</button><button id="shut">Close</button></div></div>`;
 const T = {
-  '': [`${site.name} | Film Composer, Music Producer and Sound Designer`, 'Shaik Mansoor is an Indian film composer, music producer and sound designer in Hyderabad, writing background scores and original songs for Telugu films, web series and independent cinema.', home],
-  work: [`Work | ${site.name}, Telugu film music composer`, `Films, short films, web series and independent music scored or produced by ${site.name}, with credits and full films to watch.`, work],
+  '': [`${site.name} | Film Composer, Music Producer and Sound Designer`, 'Shaik Mansoor is an Indian film composer, music producer and sound designer in Hyderabad, writing background scores and original songs for Indian films, web series and independent cinema.', home],
+  work: [`Work | ${site.name}, Indian film music composer`, `Films, short films, web series and independent music scored or produced by ${site.name}, with credits and full films to watch.`, work],
   'kuku-tv': [`Kuku TV series | ${site.name}`, `Telugu, Tamil and Kannada short series on Kuku TV with music and audio work by ${site.name}.`, kukuPage],
   music: [`Music and soundtracks | ${site.name}`, 'Original film songs and independent releases by Shaik Mansoor: Nuvve Nuvve, Cheliye, Sagiponi, Maruvanu and The Zomb Music catalogue.', music],
-  about: [`About | ${site.name}, film composer`, 'Shaik Mansoor is a freelance film composer from Hyderabad working in Telugu cinema, Carnatic-inspired melody, jazz and electronic production.', about],
+  about: [`About | ${site.name}, film composer`, 'Shaik Mansoor is a freelance film composer from Hyderabad working in Indian cinema, Carnatic-inspired melody, jazz and electronic production.', about],
   contact: [`Contact | ${site.name}`, 'Hire Shaik Mansoor for a background score, original song or sound design. Email, phone and project enquiry form.', contact],
 };
 const pages = [...Object.entries(T).map(([id, [title, desc, fn]]) => ({ id, dir: id ? id + '/' : '', title, desc, fn, img: 'og.jpg', ld: id ? { '@type': id === 'about' ? 'AboutPage' : id === 'contact' ? 'ContactPage' : 'CollectionPage', name: title, url: `${url}/${id}/`, about: { '@id': person['@id'] } } : person })),
