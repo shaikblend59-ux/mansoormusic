@@ -138,6 +138,8 @@ a:hover>.still img,a:focus-visible>.still img{transform:scale(1.035);filter:none
 .covers img{width:100%;aspect-ratio:1;object-fit:cover;outline:3px solid transparent;outline-offset:4px}
 .covers a:hover img{outline-color:#ffffff80}
 .covers [aria-current] img{outline-color:var(--light)}
+.covers.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pale .covers a:hover img{outline-color:#000}
 .covers strong{display:block;font-size:clamp(1.15rem,2vw,1.7rem);font-stretch:78%;line-height:1.1;margin-top:16px}
 .covers span{display:block;font-size:15px;line-height:1.35;margin-top:3px}
 
@@ -191,6 +193,7 @@ footer div a{min-height:44px;display:inline-flex;align-items:center}
  .songs strong{align-self:end}
 }
 @media(max-width:520px){
+ .covers.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
  .top{padding-block:8px}
  .top nav{width:100%;justify-content:space-between}
  .grid,.next{grid-template-columns:minmax(0,1fr)}

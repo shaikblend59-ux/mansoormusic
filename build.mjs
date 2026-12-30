@@ -60,6 +60,12 @@ const spotUrl = id => 'https://open.spotify.com/' + id, spotFrame = id => `https
 const spotPlayer = (r, tall = true) => PREVIEW && !EMBED ? `<p class="foot"><a class="btn line" href="${spotUrl(r.id)}">Play ${h(r.title)} on Spotify</a></p>` : `<iframe class="spot${tall ? '' : ' slim'}" id="spot" loading="lazy" title="${h(r.title)} on Spotify" src="${spotFrame(r.id)}" allow="autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>`;
 const spotlight = () => { const sp = site.links.find(l => l.label === 'Spotify')?.url; return !releases.length ? '' : `<div class="spotlight"><div><h2>Listen on Spotify</h2><p class="lead">Songs from the films. Pick a cover to load it in the player.</p><div class="covers">${releases.map((p, i) => `<a href="${spotUrl(p.spotify.id)}" data-spot="${spotFrame(p.spotify.id)}" data-name="${h(p.spotify.title)}"${i ? '' : ' aria-current="true"'}><img src="${pic(p.spotify.cover)}" alt="" width="480" height="480"><strong>${h(p.spotify.title)}</strong><span>${p.spotify.title === p.title ? h(list((p.songs || []).map(x => x.title))) : 'From ' + h(p.title)}</span></a>`).join('')}</div></div>
 <div>${spotPlayer(releases[0].spotify)}${sp ? `<p class="foot"><a class="btn" href="${sp}">Follow on Spotify</a></p>` : ''}</div></div>`; };
+// Where to listen, in the owner's order: YouTube, Spotify, YouTube Music.
+const linkTo = l => site.links.find(x => x.label === l)?.url;
+const onYouTube = () => !songs.length ? '' : `<section class="band crimson" id="listen"><div class="wrap"><h2>Listen on YouTube</h2><p class="lead" style="margin-top:14px">Full songs. They keep playing in the corner while you look around.</p><ul class="songs">${songs.map(song).join('')}</ul>${linkTo('YouTube') ? `<p class="foot"><a class="btn" href="${linkTo('YouTube')}">Subscribe on YouTube</a></p>` : ''}</div></section>`;
+const onSpotify = () => !releases.length ? '' : `<section class="band" id="spotify"><div class="wrap">${spotlight()}</div></section>`;
+const onYouTubeMusic = () => !songs.length || !linkTo('YouTube Music') ? '' : `<section class="band pale" id="youtube-music"><div class="wrap"><h2>Listen on YouTube Music</h2><p class="lead" style="margin-top:14px">Open a song in the app and add it to your library.</p><div class="covers four">${songs.filter(s => s.youtube).map(s => `<a href="https://music.youtube.com/watch?v=${s.youtube}">${has(s.cover) ? `<img src="${pic(s.cover)}" alt="" width="480" height="480" loading="lazy">` : ''}<strong>${h(s.title)}</strong><span>From ${h(s.project.title)}</span></a>`).join('')}</div><p class="foot"><a class="btn" href="${linkTo('YouTube Music')}">Open the artist page</a></p></div></section>`;
+const listen = () => onYouTube() + onSpotify() + onYouTubeMusic();
 const roll = c => `<dl class="roll">${c.map(([k, v]) => `<dt>${h(k)}</dt><dd${v.includes(site.name) ? ' class="me"' : ''}>${h(v)}</dd>`).join('')}</dl>`;
 const ld = o => PREVIEW ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
 const person = { '@type': 'Person', '@id': url + '/#person', name: site.name, url: url + '/', image: url + '/assets/img/charminar.jpg', email: 'mailto:' + site.email, jobTitle: ['Film composer', 'Music producer', 'Sound designer'], address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' }, sameAs: site.links.map(l => l.url) };
@@ -77,7 +83,7 @@ const home = () => {
 <section class="hero"><picture><source media="(max-width:820px)" srcset="${pic('studio-m.jpg')}"><img src="${pic('studio.jpg')}" alt="Shaik Mansoor in profile at a mixing desk, lit by the studio monitors" width="2048" height="1364" fetchpriority="high"></picture>
 <div><h1>Shaik Mansoor</h1><p class="role">Film composer, music producer and sound designer</p><p>Background scores and songs for Telugu cinema, web series and independent film, written and produced in Hyderabad.</p>
 <div class="acts"><a class="btn" ${site.showreel?.youtube ? `href="${yt(site.showreel.youtube)}" data-play="${site.showreel.youtube}" data-mode="film" data-title="Showreel"><i class="tri"></i>Play showreel` : releases.length ? `href="#listen"><i class="tri"></i>Listen` : `href="${to('work')}">See the work`}</a><a class="btn line" href="${to('contact')}">Work with me</a></div></div></section>
-<section class="band crimson" id="listen"><div class="wrap">${spotlight()}${site.showreel?.youtube ? '' : todo('your showreel. Put its YouTube ID in site.json and a full-width showreel appears here, with its own play button.')}</div></section>
+${listen()}
 ${reel()}
 <section class="band"><div class="wrap"><h2>Selected works</h2>
 ${a ? `<div class="lede"><a class="card" href="${to(a.slug)}">${still(a, { file: a.still || a.image })}<div>${a.titleTelugu ? `<p class="te" lang="te">${h(a.titleTelugu)}</p>` : ''}<h3>${h(a.title)}</h3><p class="mute">${h(a.format)}, ${year(a)}</p><p style="color:inherit;font-size:1rem;margin-top:14px">${h(a.summary)}</p></div></a></div>` : ''}
@@ -123,8 +129,7 @@ ${p.credits?.length ? `<section class="band center"><div class="wrap"><h2>Credit
 const music = () => {
   const own = projects.filter(p => p.categories.includes('independent-music'));
   return body('music', `<div class="pagehead"><div class="wrap"><h1>Music</h1><p class="lead">Songs written for films, and the independent releases that came before them.</p></div></div>
-<section class="band crimson" id="listen"><div class="wrap">${spotlight()}</div></section>
-<section class="band"><div class="wrap"><h2>Watch and listen here</h2><p class="lead" style="margin-top:18px">These play in the corner while you look around the site.</p><ul class="songs">${songs.map(song).join('')}</ul></div></section>
+${listen()}
 <section class="band"><div class="wrap"><h2>The Zomb Music</h2><p class="lead" style="margin:18px 0 40px">Before film, Mansoor released hip-hop, remixes and fusion as The Zomb Music, working with vocalists and rappers including Zuriel, Moulik and Gunzilla.</p><div class="grid">${own.map(p => card(p)).join('')}</div></div></section>`);
 };
 
